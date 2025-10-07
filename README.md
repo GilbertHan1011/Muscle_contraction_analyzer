@@ -1,10 +1,27 @@
-# Video Analyzer - Portable Application
+# Muscle contraction analyzer
 
-This is a portable version of the Video Analyzer GUI that can run on Windows, Linux, and macOS.
+This software enable detect contraction from neuromuscle organoid video.
 
 ## Requirements
 - Python 3.7 or higher
 - Internet connection (for first-time dependency installation)
+
+## Usage
+![interface](img/image.png)
+
+This software enable detect contraction from neuromuscle organoid video.
+
+Parameter: 
+
+Threshold value : This value sets the grayscale intensity (0-255) used to distinguish the neuromuscular tissue from its background. It defines the boundary for contraction analysis.
+
+Change threshold: This defines the smallest movement amplitude that will be registered as a contraction. It helps filter out minor jitters and background noise, ensuring only significant movements are detected.
+
+Min segment length : This specifies the minimum length of a contiguous edge segment that must move in unison to be identified as a valid contraction. This setting prevents small, isolated movements from being incorrectly flagged.
+
+Comparison frame delay: This sets the number of frames between the current frame and the reference frame used for movement analysis. For example, a delay of 5 means the current frame is compared to the frame that occurred 5 frames prior to detect displacement.
+
+Highlight persistence : This controls the duration (e.g., in milliseconds or frames) that the visual highlight for a detected contraction remains on-screen after the movement has concluded.
 
 ## How to Run
 
@@ -29,9 +46,4 @@ This is a portable version of the Video Analyzer GUI that can run on Windows, Li
 - Test video generation
 - File selection dialogs
 
-## Troubleshooting
-- If you get permission errors on Linux/Mac, run: `chmod +x run_video_analyzer.sh`
-- If Python is not found, ensure it's installed and added to your system PATH
-- For Windows, you may need to run as Administrator for the first time
 
-Enjoy using Video Analyzer!
